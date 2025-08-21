@@ -1,0 +1,101 @@
+/* Alir — style.css */
+/* Color scheme:
+Deep Velvet Purple (#5A3E6B)
+Dusty Mauve (#B89CB8)
+Soft Cream (#F4EDE4)
+Rose Gold (#E6B7C1)
+Dark Charcoal (#2E2B2F)
+*/
+:root{
+  --deep: #5A3E6B;
+  --mauve: #B89CB8;
+  --cream: #F4EDE4;
+  --rose: #E6B7C1;
+  --char: #2E2B2F;
+  --glass: rgba(255,255,255,0.06);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--cream), #fff 60%);
+  color:var(--char);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+}
+
+/* Header */
+.site-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 24px;
+  background:linear-gradient(90deg, rgba(90,62,107,0.95), rgba(184,156,184,0.85));
+  color:var(--cream);
+  gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:60px;height:60px}
+.brand-text h1{margin:0;font-size:20px;font-weight:800}
+.brand-text p{margin:0;font-size:12px;opacity:0.9}
+.header-right{display:flex;align-items:center;gap:12px}
+.address{font-size:13px;opacity:0.95}
+.cart-btn{background:transparent;border:none;position:relative;cursor:pointer}
+.cart-btn img{width:34px;height:34px;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.15))}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--rose);color:var(--char);padding:2px 6px;border-radius:999px;font-weight:700;font-size:12px}
+
+/* Hero */
+.hero{display:flex;gap:28px;padding:40px 24px;align-items:center}
+.hero-left{flex:1}
+.hero-right{flex:1;display:flex;justify-content:center;align-items:center}
+.hero-product{width:320px;max-width:90%}
+h2{color:var(--char);font-size:28px;margin:0 0 8px}
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;border:none;background:transparent;cursor:pointer;font-weight:700}
+.btn.primary{background:var(--deep);color:var(--cream);box-shadow:0 6px 18px rgba(90,62,107,0.18)}
+.btn.primary:hover{transform:translateY(-2px)}
+
+/* Shop slider */
+.shop{padding:18px 24px;background:rgba(255,255,255,0.7);border-top:1px solid rgba(0,0,0,0.03)}
+.slider{display:flex;gap:16px;overflow:auto;padding:12px 4px}
+.card{min-width:220px;background:linear-gradient(180deg,var(--cream),#fff);border-radius:14px;padding:12px;box-shadow:0 8px 20px rgba(0,0,0,0.05);position:relative}
+.card img{width:100%;height:160px;object-fit:contain;cursor:pointer}
+.card h4{margin:8px 0 4px;font-size:16px}
+.card p{margin:0 0 8px;font-size:13px;color:#444}
+.price{font-weight:800;color:var(--deep)}
+
+/* Cart */
+.cart{position:fixed;right:0;top:0;height:100vh;width:340px;background:linear-gradient(180deg,var(--cream),#fff);box-shadow:-20px 0 40px rgba(0,0,0,0.06);transform:translateX(110%);transition:transform .36s cubic-bezier(.2,.9,.3,1);z-index:90;padding:18px}
+.cart.open{transform:translateX(0)}
+.cart header{display:flex;justify-content:space-between;align-items:center}
+.cart-items{margin-top:12px;display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto}
+.cart-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;background:rgba(46,43,47,0.03)}
+.cart-item img{width:54px;height:54px;object-fit:cover}
+
+/* Testimonials & feedback */
+.testimonials, .feedback{padding:18px 24px}
+.testi-list{display:flex;flex-direction:column;gap:12px}
+.testi{background:linear-gradient(180deg,#fff,var(--cream));padding:12px;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+.testi h5{margin:0;font-size:14px;color:var(--deep)}
+.testi p{margin:6px 0 0;font-size:13px}
+
+/* Modal */
+.checkout-modal::backdrop{background:rgba(0,0,0,0.4)}
+.modal-content{width:min(760px,96%);padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--cream),#fff)}
+.progress-bar{height:18px;background:linear-gradient(90deg,#eee,#ddd);border-radius:999px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--mauve),var(--deep));transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.game-controls{display:flex;gap:10px;align-items:center}
+
+/* toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--char);color:var(--cream);padding:10px 16px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12)}
+
+/* responsive */
+@media (max-width:880px){
+  .hero{flex-direction:column;text-align:center}
+  .site-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .cart{width:100%;transform:translateY(110%);right:0;bottom:0;top:auto}
+}
+
+/* subtle vintage accents */
+.brand-text p, .address{font-style:italic;opacity:0.9}

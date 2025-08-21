@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alir — Tumbler Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <!-- Inline SVG logo fallback -->
+      <img src="assets/logo.svg" alt="Alir logo" class="logo">
+      <div class="brand-text">
+        <h1>Alir</h1>
+        <p class="tag">Vintage. Classy. Tumblers.</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="address">Jl. Riverside 56, Jakarta</div>
+      <button id="cart-btn" class="cart-btn" aria-label="Cart">
+        <img src="assets/cart.svg" alt="Cart">
+        <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Velvet vibes ✦ Tumbler berkualitas</h2>
+        <p>Alir menghadirkan tumbler aesthetic dengan sentuhan vintage dan material premium. Pilih warna favoritmu.</p>
+        <a class="btn primary" href="#shop">Belanja Sekarang</a>
+      </div>
+      <div class="hero-right">
+        <!-- header product photo -->
+        <img id="hero-product" src="assets/tumbler-hero.svg" alt="Tumbler hero" class="hero-product">
+      </div>
+    </section>
+
+    <section id="shop" class="shop">
+      <h3>Produk Terlaris</h3>
+      <div class="slider" id="product-slider">
+        <!-- products injected by JS -->
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h4>Animasi "meloncat" ke keranjang</h4>
+        <p>Klik produk untuk melihat animasi produk melompat ke keranjang dengan efek playful.</p>
+      </div>
+      <div class="feature">
+        <h4>Checkout interaktif</h4>
+        <p>Proses checkout dibuat seperti progress bar interaktif bergaya game.</p>
+      </div>
+      <div class="feature">
+        <h4>Testimoni & Kritik</h4>
+        <p>Baca dan tambahkan testimoni pelanggan — tersimpan di browser (localStorage).</p>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <h3>Testimoni Pelanggan</h3>
+      <div id="testi-list" class="testi-list">
+        <!-- testimonials injected by JS -->
+      </div>
+
+      <form id="testi-form" class="testi-form">
+        <h4>Tambahkan Testimoni</h4>
+        <input type="text" id="testi-name" placeholder="Nama" required />
+        <textarea id="testi-message" placeholder="Kesan kamu tentang Alir..." required></textarea>
+        <button class="btn" type="submit">Kirim Testimoni</button>
+      </form>
+    </section>
+
+    <section class="feedback">
+      <h3>Kritik & Saran</h3>
+      <p>Kalau ada masukan terkait produk, website, atau pengiriman — kirim di sini:</p>
+      <form id="feedback-form">
+        <input type="email" id="fb-email" placeholder="Email (opsional)">
+        <textarea id="fb-message" placeholder="Tulis pesanmu..."></textarea>
+        <button class="btn" type="submit">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Cart sidebar -->
+  <aside id="cart" class="cart">
+    <header>
+      <h4>Keranjangmu</h4>
+      <button id="close-cart" class="close">✕</button>
+    </header>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total">Total: <span id="cart-total">Rp 0</span></div>
+      <button id="checkout-btn" class="btn primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal with interactive progress bar game -->
+  <dialog id="checkout-modal" class="checkout-modal">
+    <form method="dialog" class="modal-content">
+      <header><h3>Checkout</h3></header>
+      <div class="progress-game" id="progress-game">
+        <div class="progress-bar" id="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="game-controls">
+          <button type="button" id="spin-btn" class="btn">Klik untuk Dapatkan Boost!</button>
+          <button type="button" id="next-step" class="btn">Lanjut</button>
+        </div>
+        <p id="game-hint">Tingkatkan progres untuk mendapat voucher kecil. (Simulasi)</p>
+      </div>
+
+      <div class="checkout-actions">
+        <button id="confirm-pay" class="btn primary">Konfirmasi & Bayar</button>
+        <button id="cancel-checkout" class="btn">Batal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
